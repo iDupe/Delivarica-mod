@@ -28,13 +28,19 @@ import mindustry.graphics.Pal;
 import mindustry.type.UnitType;
 import mindustry.type.Weapon;
 import mindustry.gen.EntityMapping;
-
+import mindustry.gen.UnitWaterMove;
+import mindustry.entities.bullet.LightningBulletType;
+import mindustry.content.StatusEffects;
+import arc.graphics.Color;
 
 public class DelivaricaUnits {
 
     // Юниты мода | Mod units
-        // Юниты мода | Mod units
+    //наземные юниты
     public static UnitType side, photon, photonArmored, bunch, bunchArmored, scrape, dent;
+
+    //водные юниты
+    public static UnitType droplet, splash;
 
     public static void load() {
 
@@ -531,6 +537,110 @@ public class DelivaricaUnits {
             }});
         }};
 
+        // Дроплет (водный юнит) | Droplet (water unit)
+        droplet = new UnitType("droplet") {{
+            health = 280;
+            armor = 2f;
+            hitSize = 10f;
+            rotateSpeed = 3.3f;
+            speed = 1.6f; 
+            accel = 0.1f;
+            drag = 0.15f;
+            
+            omniMovement = false; 
+            naval = true;
+            constructor = UnitWaterMove::create;
+            waveTrailX = 4f;
+            trailScl = 1.3f;
+            trailLength = 20;
+            
+            // --- ДОБАВЛЯЕМ КАБИНУ ---
+            // Это заставит игру искать файл droplet-cell.png
+            drawCell = true; 
+            
+            moveSound = Sounds.shipMove;
+            moveSoundVolume = 0.4f;
+
+            // --- ИСПРАВЛЯЕМ ПРИВЯЗКУ ОРУЖИЯ ---
+            // Теперь игра будет искать файл droplet-w.png
+            weapons.add(new Weapon(this.name + "-w") {{
+                reload = 13f;
+                x = 0f;
+                y = 0f;
+                rotate = true;
+                mirror = false;
+                ejectEffect = Fx.casing1;
+                
+                bullet = new BasicBulletType(2.5f, 9) {{
+                    width = 7f;
+                    height = 9f;
+                    lifetime = 60f;
+                    ammoMultiplier = 2;
+                    shootEffect = Fx.shootSmall;
+                    smokeEffect = Fx.shootSmallSmoke;
+                }};
+            }});
+        }};
+
+        // Сплэш (Т2 водный юнит) | Splash (T2 water unit)
+        splash = new UnitType("splash") {{
+            health = 650; // Больше здоровья, чем у Т1 (у droplet было 280)
+            armor = 5f;   // Т2 юниты обычно бронированнее
+            hitSize = 14f; // Чуть крупнее
+            rotateSpeed = 2.8f; // Тяжелее, поэтому разворачивается чуть медленнее
+            speed = 1.4f; 
+            accel = 0.08f;
+            drag = 0.15f;
+            
+            omniMovement = false; 
+            naval = true;
+            constructor = UnitWaterMove::create;
+            
+            waveTrailX = 6f; // След от лодки больше
+            trailScl = 1.5f;
+            trailLength = 25;
+            
+            drawCell = true; // Если у него будет спрайт кабины (splash-cell.png)
+            
+            moveSound = Sounds.shipMove;
+            moveSoundVolume = 0.5f;
+
+            // --- ОРУЖИЕ (Зеркальное) ---
+            weapons.add(new Weapon(this.name + "-w") {{
+                reload = 10f; 
+                x = 3.75f; 
+                y = -2.75f; 
+                rotate = true; 
+                mirror = true; 
+                ejectEffect = Fx.casing1;
+                
+                bullet = new LightningBulletType() {{
+                    // Наносимый урон
+                    damage = 15f;
+                    
+                    // Цвет молнии (можно сделать фиолетовым или синим)
+                    lightningColor = Pal.lancerLaser; 
+                    
+                    // Длина и разброс молнии
+                    lightningLength = 8;
+                    lightningLengthRand = 7;
+                    
+                    // Эффекты при выстреле и попадании
+                    shootEffect = Fx.shootSmall;
+                    hitEffect = Fx.hitLancer;
+                    
+                    // Вложенная пуля (то, во что превращается молния при ударе)
+                    lightningType = new BulletType(0.0001f, 0f) {{
+                        lifetime = Fx.lightning.lifetime;
+                        hitEffect = Fx.hitLancer;
+                        despawnEffect = Fx.none;
+                        status = StatusEffects.shocked; // Эффект шока (замедляет врагов)
+                        statusDuration = 10f;
+                        hittable = false;
+                    }};
+                }};
+            }});
+        }};
 
         // Наследование спрайтов для бронированных версий | Inherit sprites for armored variants
         Events.on(ClientLoadEvent.class, e -> {

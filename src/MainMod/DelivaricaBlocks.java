@@ -52,6 +52,9 @@ import mindustry.world.meta.Attribute;
 import mindustry.world.blocks.liquid.Conduit;
 import mindustry.world.blocks.production.Pump;
 import mindustry.world.blocks.liquid.LiquidJunction;
+// import MainMod.Blocks.WarningBlock;
+import mindustry.world.meta.BuildVisibility;
+import MainMod.Blocks.LaserCrusher;
 
 public class DelivaricaBlocks {
 
@@ -98,9 +101,14 @@ public class DelivaricaBlocks {
     public static Wall
         chromiumWall, chromiumWallBig;
 
+    // // Сирена | Warning
+    // public static WarningBlock warning;
+
     // Буры | Drills
-    public static Drill
-        mechanicalDrill;
+    public static Drill mechanicalDrill;
+
+    // дробилка | Crusher
+    public static LaserCrusher laserCrusher;
 
     // Грузовые конвейеры | Payload conveyors
     public static PayloadConveyor 
@@ -427,6 +435,15 @@ public class DelivaricaBlocks {
             size = 2;
         }};
 
+        // // Сирена | Warning
+        // warning = new WarningBlock("warning") {{
+        //     requirements(Category.defense, ItemStack.with(DelivaricaItems.chromium, 30, DelivaricaItems.nickel, 15));
+        //     health = 400;
+        //     size = 1;
+        //     alwaysUnlocked = true;
+        //     buildVisibility = BuildVisibility.shown; 
+        // }};
+
         // Буры | Drills
         mechanicalDrill = new Drill("mechanical-drill") {{
             requirements(Category.production, ItemStack.with(DelivaricaItems.chromium, 12));
@@ -435,6 +452,13 @@ public class DelivaricaBlocks {
             size = 2;
             drawMineItem = true;
             consumeLiquid(Liquids.water, 0.05f).boost();
+        }};
+
+        // Дробилка | Crusher
+        laserCrusher = new LaserCrusher("distance-crusher") {{
+            requirements(Category.production, ItemStack.with(DelivaricaItems.chromium, 50, DelivaricaItems.nickel, 30));
+            health = 600;
+            size = 2; 
         }};
 
         // Грузовые конвейеры | Payload conveyors
