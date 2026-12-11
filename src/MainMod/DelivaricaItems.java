@@ -6,7 +6,7 @@ import mindustry.type.Item;
 public class DelivaricaItems {
 
     // Сырьё и минералы | Raw resources and minerals
-    public static Item chromium, sulfur, nickel, tantalum, phosphore, avritite;
+    public static Item chromium, sulfur, nickel, tantalum, phosphore, avritite, triptonite, steel;
 
     // Сплавы и композиты | Alloys and composites
     public static Item ramtanium, lustrite;
@@ -64,6 +64,18 @@ public class DelivaricaItems {
             localizedName = "Avritite";
             hardness = 2;
             cost = 1.5f;
+        }};
+
+        triptonite = new Item("triptonite", Color.valueOf("7ca6b8")) {{
+            localizedName = "Triptonite";
+            hardness = 3;
+            cost = 2f;
+        }};
+
+        steel = new Item("steel", Color.valueOf("7c8594")) {{
+            localizedName = "Steel";
+            hardness = 2;
+            cost = 2f;
         }};
     }
 }
