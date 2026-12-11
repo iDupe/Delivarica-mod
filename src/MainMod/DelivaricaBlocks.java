@@ -55,6 +55,14 @@ import mindustry.world.blocks.liquid.LiquidJunction;
 // import MainMod.Blocks.WarningBlock;
 import mindustry.world.meta.BuildVisibility;
 import MainMod.Blocks.LaserCrusher;
+import MainMod.Blocks.SulfurAuraWall;
+import MainMod.Blocks.ElectroarcSmelter;
+import mindustry.world.draw.DrawCrucibleFlame;
+import mindustry.world.blocks.defense.turrets.PowerTurret;
+import mindustry.entities.bullet.LaserBulletType;
+import MainMod.Bullets.SlowFieldBulletType;
+import MainMod.DelivaricaStatusEffects;
+import mindustry.world.blocks.defense.turrets.PowerTurret;
 
 public class DelivaricaBlocks {
 
@@ -100,6 +108,10 @@ public class DelivaricaBlocks {
     // Защитные стены | Defensive walls
     public static Wall
         chromiumWall, chromiumWallBig;
+
+    // Аура серы | Sulfur aura
+    public static SulfurAuraWall
+        sulfurWall, sulfurWallBig;
 
     // // Сирена | Warning
     // public static WarningBlock warning;
@@ -150,11 +162,16 @@ public class DelivaricaBlocks {
     // Производство | Production
     public static GenericCrafter 
         ramtaniumSmelter, lustriteMixer;
+
+    public static ElectroarcSmelter electroarcSmelter;
+
     public static RecipeCrafter heavyCleaner;
 
     // Турели | Turrets
     public static ItemTurret 
         range, hawk, concussion;
+    public static PowerTurret
+        discharge, anemia;
 
     // Кастомный маршрутизатор каналов | Custom duct router
     public static class InertialDuctRouter extends DuctRouter {
@@ -433,6 +450,33 @@ public class DelivaricaBlocks {
             requirements(Category.defense, ItemStack.with(DelivaricaItems.chromium, 24));
             health = 2400;
             size = 2;
+        }};
+
+        // Аура серы | Sulfur aura
+        sulfurWall = new SulfurAuraWall("sulfur-wall") {{
+            requirements(Category.defense, ItemStack.with(
+                DelivaricaItems.chromium, 8,
+                DelivaricaItems.avritite, 6
+            ));
+            health = 1100;
+            armor = 6f;
+            size = 1;
+            auraRadius = 5f * 8f;
+            statusDuration = 90f;
+            auraInterval = 20f;
+        }};
+
+        sulfurWallBig = new SulfurAuraWall("sulfur-wall-big") {{
+            requirements(Category.defense, ItemStack.with(
+                DelivaricaItems.chromium, 32,
+                DelivaricaItems.avritite, 24
+            ));
+            health = 4400;
+            armor = 10f;
+            size = 2;
+            auraRadius = 7f * 8f;
+            statusDuration = 120f;
+            auraInterval = 20f;
         }};
 
         // // Сирена | Warning
@@ -733,6 +777,44 @@ public class DelivaricaBlocks {
 
             consumeItems(ItemStack.with(DelivaricaItems.ramtanium, 1, DelivaricaItems.nickel, 2));
             outputItem = new ItemStack(DelivaricaItems.lustrite, 1);
+        }};
+
+        electroarcSmelter = new ElectroarcSmelter("electroarc-smelter") {{
+            requirements(Category.crafting, ItemStack.with(
+                DelivaricaItems.chromium, 90,
+                DelivaricaItems.nickel, 70,
+                DelivaricaItems.lustrite, 40,
+                DelivaricaItems.triptonite, 40
+            ));
+            size = 4;
+            health = 1600;
+            craftTime = 60f;
+            hasPower = true;
+            hasItems = true;
+            hasLiquids = true;
+            itemCapacity = 20;
+            liquidCapacity = 40f;
+
+            consumePower(3f);
+            consumeLiquid(DelivaricaLiquids.bromiumAcid, 5f / 60f);
+            consumeItems(ItemStack.with(
+                DelivaricaItems.chromium, 5,
+                DelivaricaItems.lustrite, 1,
+                DelivaricaItems.triptonite, 2
+            ));
+
+            outputItem = new ItemStack(DelivaricaItems.steel, 2);
+
+            smokeOffsetX = 10.5f;
+            smokeOffsetY = 0f;
+            smokeInterval = 8f;
+
+            drawer = new DrawMulti(
+                new DrawRegion("-bottom"),
+                new DrawCrucibleFlame(),
+                new ElectroarcSmelter.DrawVerticalMover("-mover", 2.2f, 0.22f),
+                new DrawDefault()
+            );
         }};
 
         heavyCleaner = new RecipeCrafter("heavy-cleaner") {{
@@ -1054,6 +1136,116 @@ public class DelivaricaBlocks {
                     reloadMultiplier = 0.7f;
                 }}
             );
+        }};
+        
+        discharge = new PowerTurret("discharge") {{
+            requirements(Category.turret, ItemStack.with(
+                DelivaricaItems.chromium, 85,
+                DelivaricaItems.nickel, 60,
+                DelivaricaItems.lustrite, 35,
+                DelivaricaItems.triptonite, 25
+            ));
+            size = 3;
+            health = 1150;
+            range = 176f;
+            reload = 55f;
+            recoil = 1.5f;
+            rotateSpeed = 4.5f;
+            shootSound = Sounds.shootLancer;
+            hasPower = true;
+            consumePower(4.5f);
+
+            drawer = new DrawTurret("delivarica-") {{
+                parts.add(
+                    new RegionPart("-tap") {{
+                        progress = PartProgress.recoil;
+                        under = false;
+                        moveY = -2.5f;
+                    }},
+                    new RegionPart("-wing-l") {{
+                        progress = PartProgress.recoil;
+                        under = true;
+                        moveY = 2.5f;
+                    }},
+                    new RegionPart("-wing-r") {{
+                        progress = PartProgress.recoil;
+                        under = true;
+                        moveY = 2.5f;
+                    }}
+                );
+            }};
+
+            shootType = new LaserBulletType(85f) {{
+                length = 180f;
+                width = 14f;
+                lifetime = 18f;
+                colors = new Color[]{
+                    Color.valueOf("5a8fa6").a(0.55f),
+                    Color.valueOf("9ecbd9"),
+                    Color.white
+                };
+                hitEffect = Fx.hitLancer;
+                shootEffect = Fx.shockwave;
+                smokeEffect = Fx.shootSmallSmoke;
+
+                // Дополнительные молнии вдоль луча
+                lightningSpacing = 28f;
+                lightningLength = 5;
+                lightningLengthRand = 4;
+                lightningDamage = 18f;
+                lightningColor = Color.valueOf("9ecbd9");
+            }};
+        }};
+
+        anemia = new PowerTurret("anemia") {{
+            requirements(Category.turret, ItemStack.with(
+                DelivaricaItems.chromium, 80,
+                DelivaricaItems.nickel, 55,
+                DelivaricaItems.lustrite, 30,
+                DelivaricaItems.triptonite, 25
+            ));
+            size = 3;
+            health = 1050;
+            range = 168f;
+            reload = 50f;
+            recoil = 1.5f;
+            rotateSpeed = 4.5f;
+            shootSound = Sounds.shootMissile;
+
+            hasPower = true;
+            hasLiquids = true;
+            liquidCapacity = 30f;
+            consumePower(4f);
+            consumeLiquid(DelivaricaLiquids.bromiumAcid, 6f / 60f);
+
+            drawer = new DrawTurret("delivarica-") {{
+                parts.add(
+                    new RegionPart("-gunpoint") {{
+                        progress = PartProgress.recoil;
+                        under = false;
+                        moveY = -2.5f;
+                    }},
+                    new RegionPart("-heatsink") {{
+                        progress = PartProgress.recoil;
+                        under = true;
+                        moveY = -2f;
+                    }},
+                    new RegionPart("-wings") {{
+                        progress = PartProgress.recoil;
+                        under = true;
+                        moveY = 2.5f;
+                    }}
+                );
+            }};
+
+            shootType = new SlowFieldBulletType(4.5f, 38f) {{
+                fieldRadius = 5f * 8f;
+                slowDuration = 60f * 3f;
+                slowStatus = DelivaricaStatusEffects.deepSlow;
+                hitEffect = Fx.hitBulletColor;
+                shootEffect = Fx.shootSmall;
+                smokeEffect = Fx.shootSmallSmoke;
+            }};
         }};
     }
 }
