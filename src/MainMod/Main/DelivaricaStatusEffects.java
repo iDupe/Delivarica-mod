@@ -11,7 +11,7 @@ package MainMod.Main;
 public class DelivaricaStatusEffects {
 
     // Статус-эффекты мода | Mod status effects
-    public static StatusEffect inSulfur;
+    public static StatusEffect inSulfur, deepSlow;
 
     public static void load() {
         // Серное покрытие | Sulfur coating
@@ -50,6 +50,14 @@ public class DelivaricaStatusEffects {
                 Fx.burning.at(unit.x + Mathf.range(unit.bounds() / 2f), unit.y + Mathf.range(unit.bounds() / 2f));
                 result.set(StatusEffects.melting, Math.min(time + result.time, 300f));
             });
+        }};
+
+        deepSlow = new StatusEffect("deep-slow") {{
+            color = Color.valueOf("7db4c7");
+            speedMultiplier = 0.25f;
+            reloadMultiplier = 0.45f;
+            effect = Fx.wet;
+            effectChance = 0.2f;
         }};
     }
 }
