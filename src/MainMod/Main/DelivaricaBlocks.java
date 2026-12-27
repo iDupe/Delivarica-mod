@@ -1,8 +1,9 @@
 package MainMod.Main;
 
     import MainMod.Blocks.*;
-import arc.graphics.Color;
-<<<<<<< HEAD:src/MainMod/Main/DelivaricaBlocks.java
+    
+    import MainMod.Bullets.SlowFieldBulletType;
+    import arc.graphics.Color;
     import arc.math.Interp;
     import arc.struct.Seq;
 
@@ -27,65 +28,6 @@ import arc.graphics.Color;
     import mindustry.world.draw.*;
     import mindustry.world.meta.*;
 
-=======
-import arc.math.Interp;
-import arc.struct.Seq;
-import mindustry.content.Fx;
-import mindustry.content.Items;
-import mindustry.content.Liquids;
-import mindustry.entities.bullet.BasicBulletType;
-import mindustry.entities.part.RegionPart;
-import mindustry.entities.pattern.ShootAlternate;
-import mindustry.gen.Sounds;
-import mindustry.type.Category;
-import mindustry.type.ItemStack;
-import mindustry.type.UnitType;
-import mindustry.world.blocks.defense.Wall;
-import mindustry.world.blocks.defense.turrets.ItemTurret;
-import mindustry.world.blocks.distribution.BufferedItemBridge;
-import mindustry.world.blocks.distribution.Duct;
-import mindustry.world.blocks.distribution.DuctRouter;
-import mindustry.world.blocks.distribution.Junction;
-import mindustry.world.blocks.distribution.OverflowGate;
-import mindustry.world.blocks.distribution.Router;
-import mindustry.world.blocks.environment.Floor;
-import mindustry.world.blocks.environment.OreBlock;
-import mindustry.world.blocks.environment.Prop;
-import mindustry.world.blocks.environment.StaticWall;
-import mindustry.world.blocks.environment.SteamVent;
-import mindustry.world.blocks.environment.TallBlock;
-import mindustry.world.blocks.liquid.LiquidRouter;
-import mindustry.world.blocks.payloads.Constructor;
-import mindustry.world.blocks.payloads.PayloadConveyor;
-import mindustry.world.blocks.payloads.PayloadRouter;
-import mindustry.world.blocks.power.ThermalGenerator;
-import mindustry.world.blocks.production.Drill;
-import mindustry.world.blocks.production.GenericCrafter;
-import mindustry.world.blocks.storage.CoreBlock;
-import mindustry.world.blocks.units.Reconstructor;
-import mindustry.world.blocks.units.UnitFactory;
-import mindustry.world.draw.DrawArcSmelt;
-import mindustry.world.draw.DrawDefault;
-import mindustry.world.draw.DrawMulti;
-import mindustry.world.draw.DrawParticles;
-import mindustry.world.draw.DrawRegion;
-import mindustry.world.draw.DrawTurret;
-import mindustry.world.meta.Attribute;
-import mindustry.world.blocks.liquid.Conduit;
-import mindustry.world.blocks.production.Pump;
-import mindustry.world.blocks.liquid.LiquidJunction;
-// import MainMod.Blocks.WarningBlock;
-import mindustry.world.meta.BuildVisibility;
-import MainMod.Blocks.LaserCrusher;
-import MainMod.Blocks.SulfurAuraWall;
-import MainMod.Blocks.ElectroarcSmelter;
-import mindustry.world.draw.DrawCrucibleFlame;
-import mindustry.world.blocks.defense.turrets.PowerTurret;
-import mindustry.entities.bullet.LaserBulletType;
-import MainMod.Bullets.SlowFieldBulletType;
-import MainMod.DelivaricaStatusEffects;
-import mindustry.world.blocks.defense.turrets.PowerTurret;
->>>>>>> 77fe84a17f91016823bf355acaca26a19622f42b:src/MainMod/DelivaricaBlocks.java
 
 public class DelivaricaBlocks {
 
