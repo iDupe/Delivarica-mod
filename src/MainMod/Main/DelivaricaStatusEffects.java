@@ -1,13 +1,12 @@
-package MainMod;
+package MainMod.Main;
 
-import arc.graphics.Color;
-import arc.graphics.g2d.Draw;
-import arc.graphics.g2d.Fill;
-import arc.math.Mathf;
-import mindustry.content.Fx;
-import mindustry.content.StatusEffects;
-import mindustry.entities.Effect;
-import mindustry.type.StatusEffect;
+    import arc.graphics.*;
+    import arc.graphics.g2d.*;
+    import arc.math.*;
+
+    import mindustry.type.*;
+    import mindustry.entities.*;
+    import mindustry.content.*;
 
 public class DelivaricaStatusEffects {
 

@@ -1,15 +1,13 @@
 // package MainMod.AI;
 
-// import MainMod.Blocks.WarningBlock;
-// import arc.math.geom.Vec2;
-// import arc.util.Interval;
-// import arc.util.Nullable;
-// import arc.util.Tmp;
-// import mindustry.ai.types.GroundAI;
-// import mindustry.gen.Teamc;
-// import mindustry.gen.Unit;
+//      import MainMod.Blocks.WarningBlock;
 
-// import static mindustry.Vars.controlPath;
+//      import arc.math.geom.*;
+//      import arc.util.*;
+
+//      import mindustry.ai.types.*;
+//      import mindustry.gen.*;
+//      import static mindustry.Vars.*;
 
 // public class WarningAI extends GroundAI {
 //     protected @Nullable WarningBlock.WarningBuild warning;

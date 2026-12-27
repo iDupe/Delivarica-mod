@@ -1,37 +1,24 @@
-package MainMod;
+package MainMod.Main;
 
-import MainMod.Units.Dent;
+import MainMod.Units.*;
+
 import arc.Events;
 import arc.graphics.Color;
 import arc.math.Mathf;
 import arc.struct.Seq;
 import arc.util.Time;
-import mindustry.ai.UnitCommand;
-import mindustry.ai.types.BuilderAI;
-import mindustry.ai.types.CargoAI;
-import mindustry.ai.types.GroundAI;
-import mindustry.content.Fx;
-import mindustry.entities.Effect;
-import mindustry.entities.abilities.ForceFieldAbility;
-import mindustry.entities.bullet.ArtilleryBulletType;
-import mindustry.entities.bullet.BasicBulletType;
-import mindustry.entities.bullet.BombBulletType;
-import mindustry.entities.bullet.BulletType;
-import mindustry.game.EventType.ClientLoadEvent;
-import mindustry.gen.LegsUnit;
-import mindustry.gen.MechUnit;
-import mindustry.gen.Sounds;
-import mindustry.gen.Unit;
-import mindustry.gen.UnitEntity;
-import mindustry.graphics.Layer;
-import mindustry.graphics.Pal;
-import mindustry.type.UnitType;
-import mindustry.type.Weapon;
-import mindustry.gen.EntityMapping;
-import mindustry.gen.UnitWaterMove;
-import mindustry.entities.bullet.LightningBulletType;
-import mindustry.content.StatusEffects;
-import arc.graphics.Color;
+
+import mindustry.ai.*;
+import mindustry.ai.types.*;
+import mindustry.content.*;
+import mindustry.game.EventType.*;
+import mindustry.gen.*;
+import mindustry.graphics.*;
+import mindustry.type.*;
+
+import mindustry.entities.*;
+import mindustry.entities.abilities.*;
+import mindustry.entities.bullet.*;
 
 public class DelivaricaUnits {
 

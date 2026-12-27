@@ -1,17 +1,15 @@
 package MainMod.Blocks;
 
-import arc.Core;
-import arc.graphics.g2d.Draw;
-import arc.graphics.g2d.TextureRegion;
-import arc.math.Mathf;
-import arc.math.geom.Geometry;
-import arc.math.geom.Intersector;
-import arc.math.geom.Point2;
-import arc.util.Time;
-import mindustry.Vars;
-import mindustry.graphics.Layer;
-import mindustry.world.Tile;
-import mindustry.world.blocks.production.BeamDrill;
+    import arc.*;
+    import arc.graphics.g2d.*;
+    import arc.math.*;
+    import arc.math.geom.*;
+    import arc.util.*;
+
+    import mindustry.*;
+    import mindustry.graphics.*;
+    import mindustry.world.*;
+    import mindustry.world.blocks.production.*;
 
 public class LaserCrusher extends BeamDrill {
     

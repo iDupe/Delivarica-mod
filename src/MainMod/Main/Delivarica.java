@@ -1,13 +1,12 @@
-package MainMod;
+package MainMod.Main;
 
-import MainMod.Planet.Delivia;
-import MainMod.Planet.DeliviaTor;
-import MainMod.Planet.Gertat;
-import mindustry.content.Blocks;
-import mindustry.mod.Mod;
-import mindustry.type.Planet;
-import mindustry.world.Block;
-// import MainMod.Blocks.WarningBlock;
+    import MainMod.Planet.Delivia;
+    import MainMod.Planet.DeliviaTor;
+    import MainMod.Planet.Gertat;
+    import mindustry.content.Blocks;
+    import mindustry.mod.Mod;
+    import mindustry.type.Planet;
+    import mindustry.world.Block;
 
 public class Delivarica extends Mod {
 

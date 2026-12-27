@@ -1,7 +1,7 @@
-package MainMod;
+package MainMod.Main;
 
-import arc.graphics.Color;
-import mindustry.type.Liquid;
+    import arc.graphics.Color;
+    import mindustry.type.Liquid;
 
 public class DelivaricaLiquids {
     // Жидкости мода | Mod liquids

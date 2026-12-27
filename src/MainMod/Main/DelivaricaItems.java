@@ -1,7 +1,7 @@
-package MainMod;
+package MainMod.Main;
 
-import arc.graphics.Color;
-import mindustry.type.Item;
+    import arc.graphics.Color;
+    import mindustry.type.Item;
 
 public class DelivaricaItems {
 

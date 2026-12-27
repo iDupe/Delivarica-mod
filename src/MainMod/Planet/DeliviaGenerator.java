@@ -1,6 +1,6 @@
 package MainMod.Planet;
 
-import MainMod.DelivaricaBlocks;
+import MainMod.Main.DelivaricaBlocks;
 import arc.graphics.Color;
 import arc.math.Mathf;
 import arc.math.geom.Vec3;

@@ -1,60 +1,31 @@
-package MainMod;
+package MainMod.Main;
 
-import MainMod.Blocks.RecipeCrafter;
-import mindustry.world.blocks.distribution.Sorter;
-import mindustry.type.LiquidStack;
-import mindustry.world.draw.DrawLiquidRegion;
-import MainMod.Blocks.xNode;
+    import MainMod.Blocks.*;
 import arc.graphics.Color;
-import arc.math.Interp;
-import arc.struct.Seq;
-import mindustry.content.Fx;
-import mindustry.content.Items;
-import mindustry.content.Liquids;
-import mindustry.entities.bullet.BasicBulletType;
-import mindustry.entities.part.RegionPart;
-import mindustry.entities.pattern.ShootAlternate;
-import mindustry.gen.Sounds;
-import mindustry.type.Category;
-import mindustry.type.ItemStack;
-import mindustry.type.UnitType;
-import mindustry.world.blocks.defense.Wall;
-import mindustry.world.blocks.defense.turrets.ItemTurret;
-import mindustry.world.blocks.distribution.BufferedItemBridge;
-import mindustry.world.blocks.distribution.Duct;
-import mindustry.world.blocks.distribution.DuctRouter;
-import mindustry.world.blocks.distribution.Junction;
-import mindustry.world.blocks.distribution.OverflowGate;
-import mindustry.world.blocks.distribution.Router;
-import mindustry.world.blocks.environment.Floor;
-import mindustry.world.blocks.environment.OreBlock;
-import mindustry.world.blocks.environment.Prop;
-import mindustry.world.blocks.environment.StaticWall;
-import mindustry.world.blocks.environment.SteamVent;
-import mindustry.world.blocks.environment.TallBlock;
-import mindustry.world.blocks.liquid.LiquidRouter;
-import mindustry.world.blocks.payloads.Constructor;
-import mindustry.world.blocks.payloads.PayloadConveyor;
-import mindustry.world.blocks.payloads.PayloadRouter;
-import mindustry.world.blocks.power.ThermalGenerator;
-import mindustry.world.blocks.production.Drill;
-import mindustry.world.blocks.production.GenericCrafter;
-import mindustry.world.blocks.storage.CoreBlock;
-import mindustry.world.blocks.units.Reconstructor;
-import mindustry.world.blocks.units.UnitFactory;
-import mindustry.world.draw.DrawArcSmelt;
-import mindustry.world.draw.DrawDefault;
-import mindustry.world.draw.DrawMulti;
-import mindustry.world.draw.DrawParticles;
-import mindustry.world.draw.DrawRegion;
-import mindustry.world.draw.DrawTurret;
-import mindustry.world.meta.Attribute;
-import mindustry.world.blocks.liquid.Conduit;
-import mindustry.world.blocks.production.Pump;
-import mindustry.world.blocks.liquid.LiquidJunction;
-// import MainMod.Blocks.WarningBlock;
-import mindustry.world.meta.BuildVisibility;
-import MainMod.Blocks.LaserCrusher;
+    import arc.math.Interp;
+    import arc.struct.Seq;
+
+    import mindustry.content.*;
+    import mindustry.gen.*;
+    import mindustry.type.*;
+
+    import mindustry.entities.bullet.*;
+    import mindustry.entities.part.*;
+    import mindustry.entities.pattern.*;
+
+    import mindustry.world.blocks.defense.*;
+    import mindustry.world.blocks.defense.turrets.*;
+    import mindustry.world.blocks.distribution.*;
+    import mindustry.world.blocks.environment.*;
+    import mindustry.world.blocks.liquid.*;
+    import mindustry.world.blocks.payloads.*;
+    import mindustry.world.blocks.power.*;
+    import mindustry.world.blocks.production.*;
+    import mindustry.world.blocks.storage.*;
+    import mindustry.world.blocks.units.*;
+    import mindustry.world.draw.*;
+    import mindustry.world.meta.*;
+
 
 public class DelivaricaBlocks {
 

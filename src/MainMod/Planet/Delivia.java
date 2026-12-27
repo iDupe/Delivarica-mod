@@ -1,7 +1,7 @@
 package MainMod.Planet;
 
-import MainMod.Delivarica;
-import MainMod.DelivaricaBlocks;
+import MainMod.Main.Delivarica;
+import MainMod.Main.DelivaricaBlocks;
 import arc.graphics.Color;
 import mindustry.graphics.g3d.HexMesh;
 import mindustry.graphics.g3d.HexSkyMesh;
@@ -16,7 +16,7 @@ public class Delivia extends Planet {
 
     public Delivia() {
         // Основные параметры планеты | Core planet parameters
-        super("delivia", Delivarica.gertat, 1f, 2);
+        super("delivia", Delivarica.gertat, 1f, 1);
         this.localizedName = "Delivia";
         this.iconColor = DelivaricaBlocks.sandrock.mapColor;
 

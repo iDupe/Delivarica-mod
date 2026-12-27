@@ -1,12 +1,10 @@
-package MainMod;
+package MainMod.Main;
 
-import arc.graphics.Color;
-import mindustry.game.Team;
-import mindustry.type.TeamEntry;
+    import arc.graphics.*;
+    import mindustry.game.*;
+    import mindustry.type.*;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import java.lang.reflect.*;
 
 public class DelivaricaTeams {
 

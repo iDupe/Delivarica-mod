@@ -1,15 +1,14 @@
+package MainMod.Main.Blocks.Core;
 // package MainMod.Blocks;
 
-// import MainMod.AI.WarningAI;
-// import arc.util.Nullable;
-// import mindustry.entities.Units;
-// import mindustry.gen.Building;
-// import mindustry.gen.Unit;
-// import mindustry.world.Block;
-// import mindustry.world.draw.DrawBlock;
-// import mindustry.world.draw.DrawDefault;
+//      import MainMod.AI.WarningAI;
 
-// import static mindustry.Vars.tilesize;
+//      import arc.util.Nullable;
+
+//      import mindustry.entities.*;
+//      import mindustry.gen.*;
+//      import mindustry.world.*;
+//      import static mindustry.Vars.*;
 
 // public class WarningBlock extends Block {
 //     public DrawBlock drawer = new DrawDefault();

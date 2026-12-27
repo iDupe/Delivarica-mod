@@ -1,21 +1,15 @@
 package MainMod.Blocks;
 
-import arc.graphics.g2d.Draw;
-import arc.math.Mathf;
-import arc.math.geom.Point2;
-import mindustry.core.Renderer;
-import mindustry.game.Team;
-import mindustry.gen.Building;
-import mindustry.graphics.Drawf;
-import mindustry.graphics.Layer;
-import mindustry.graphics.Pal;
-import mindustry.world.blocks.power.BeamNode;
-import mindustry.world.blocks.power.PowerGraph;
-import mindustry.world.blocks.power.PowerNode;
-
-import static mindustry.Vars.player;
-import static mindustry.Vars.tilesize;
-import static mindustry.Vars.world;
+    import arc.graphics.g2d.*;
+    import arc.math.*;
+    import arc.math.geom.*;
+    
+    import mindustry.core.*;
+    import mindustry.game.*;
+    import mindustry.gen.*;
+    import mindustry.graphics.*;
+    import mindustry.world.blocks.power.*;
+    import static mindustry.Vars.*;
 
 public class xNode extends BeamNode {
 

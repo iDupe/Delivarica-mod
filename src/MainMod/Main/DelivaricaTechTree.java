@@ -1,16 +1,14 @@
-package MainMod;
+package MainMod.Main;
 
-import arc.struct.Seq;
-import mindustry.game.Objectives.Produce;
-import mindustry.game.Objectives.Research;
-import mindustry.game.Objectives.SectorComplete;
-import mindustry.type.ItemStack;
+    import arc.struct.Seq;
 
-import static MainMod.DelivaricaBlocks.*;
-import static MainMod.DelivaricaItems.*;
-import static MainMod.DelivaricaUnits.*;
-import static MainMod.Planet.Delivia.*;
-import static mindustry.content.TechTree.*;
+    import mindustry.game.Objectives.*;
+    import mindustry.type.*;
+    import static mindustry.content.TechTree.*;
+import static MainMod.Main.DelivaricaBlocks.*;
+import static MainMod.Main.DelivaricaItems.*;
+    import static MainMod.Main.DelivaricaUnits.*;
+    import static MainMod.Planet.Delivia.*;
 
 public class DelivaricaTechTree {
 
@@ -79,7 +77,6 @@ public class DelivaricaTechTree {
                     });
 
                     // Ветви конструкторов юнитов (наземный; позже — пауковый и летучий) | Unit factories (ground; spider & air later)
-                                        // Ветви конструкторов юнитов (наземный; позже — пауковый и летучий) | Unit factories (ground; spider & air later)
                     node(groundConstructor, () -> {
                         node(photon, () -> {
                             node(bunch, Seq.with(

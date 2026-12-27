@@ -1,14 +1,13 @@
 package MainMod.Blocks;
 
-import arc.scene.ui.layout.Table;
-import arc.struct.Seq;
-import arc.util.io.Reads;
-import arc.util.io.Writes;
-import mindustry.gen.Building;
-import mindustry.type.ItemStack;
-import mindustry.type.LiquidStack;
-import mindustry.ui.Styles;
-import mindustry.world.blocks.production.GenericCrafter;
+    import arc.scene.ui.layout.*;
+    import arc.struct.*;
+    import arc.util.io.*;
+
+    import mindustry.gen.*;
+    import mindustry.type.*;
+    import mindustry.ui.*;
+    import mindustry.world.blocks.production.*;
 
 public class RecipeCrafter extends GenericCrafter {
     public Seq<CraftRecipe> recipes = new Seq<>();
