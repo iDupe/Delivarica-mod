@@ -4,12 +4,9 @@ package MainMod.Main.Blocks.Production;
     import arc.graphics.Color;
     import arc.math.Interp;
 
-    import mindustry.content.*;
     import mindustry.type.*;
-
     import mindustry.world.blocks.production.*;
     import mindustry.world.draw.*;
-    import mindustry.world.meta.*;
     import MainMod.Main.*;
     import MainMod.Main.Blocks.CustomBlocks.ElectroarcSmelterBlock;
     import MainMod.Main.Blocks.CustomBlocks.HeavyCleaner;

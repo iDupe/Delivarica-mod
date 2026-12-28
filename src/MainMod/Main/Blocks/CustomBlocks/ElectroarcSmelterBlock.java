@@ -3,7 +3,6 @@ package MainMod.Main.Blocks.CustomBlocks;
     import MainMod.Blocks.*;
     import mindustry.type.*;
     import mindustry.world.draw.*;
-    import mindustry.world.meta.*;
     import MainMod.Main.*;
 
 public class ElectroarcSmelterBlock {

@@ -4,7 +4,6 @@ package MainMod.Main.Blocks.CustomBlocks;
     import mindustry.content.*;
     import mindustry.type.*;
     import mindustry.world.draw.*;
-    import mindustry.world.meta.*;
     import MainMod.Main.*;
 
 public class HeavyCleaner {

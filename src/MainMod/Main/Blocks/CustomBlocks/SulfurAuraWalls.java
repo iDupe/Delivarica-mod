@@ -2,7 +2,6 @@ package MainMod.Main.Blocks.CustomBlocks;
 
     import MainMod.Blocks.*;
     import mindustry.type.*;
-    import mindustry.world.meta.*;
     import MainMod.Main.*;
 
 public class SulfurAuraWalls {
