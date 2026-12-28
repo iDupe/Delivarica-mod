@@ -1,7 +1,8 @@
 package MainMod.Planet;
 
 import MainMod.Main.Delivarica;
-import MainMod.Main.DelivaricaBlocks;
+import MainMod.Main.Blocks.Core.Cores;
+import MainMod.Main.Blocks.Environment;
 import arc.graphics.Color;
 import mindustry.graphics.g3d.HexMesh;
 import mindustry.graphics.g3d.HexSkyMesh;
@@ -18,7 +19,7 @@ public class Delivia extends Planet {
         // Основные параметры планеты | Core planet parameters
         super("delivia", Delivarica.gertat, 1f, 1);
         this.localizedName = "Delivia";
-        this.iconColor = DelivaricaBlocks.sandrock.mapColor;
+        this.iconColor = Environment.sandrock.mapColor;
 
         this.accessible = true;
         this.alwaysUnlocked = true;
@@ -55,7 +56,7 @@ public class Delivia extends Planet {
         this.orbitTime = 60f * 60f * 4f;
 
         // Правила высадки и секторов | Landing and sector rules
-        this.defaultCore = DelivaricaBlocks.coreReset;
+        this.defaultCore = Cores.coreReset;
         this.startSector = 10;
 
         this.allowSectorInvasion = true;

@@ -8,6 +8,14 @@ package MainMod.Main;
     import mindustry.type.Planet;
     import mindustry.world.Block;
 
+    import MainMod.Main.Blocks.*;
+    import MainMod.Main.Blocks.Core.*;
+    import MainMod.Main.Blocks.CustomBlocks.*;
+    import MainMod.Main.Blocks.Distribution.*;
+    import MainMod.Main.Blocks.Power.*;
+    import MainMod.Main.Blocks.Production.*;
+    import MainMod.Main.Blocks.Units.*;
+
 public class Delivarica extends Mod {
 
     // Основные планеты мода | Main mod planets
@@ -23,7 +31,21 @@ public class Delivarica extends Mod {
         DelivaricaItems.load();
         DelivaricaLiquids.load();
         DelivaricaUnits.load();
-        DelivaricaBlocks.load();
+        
+        // Блоки | Blocks
+        Environment.load();
+        Cores.load();
+        Walls.load();
+        SulfurAuraWalls.load();
+        Drills.load();
+        LaserCrusherBlock.load();
+        PayloadConveyors.load();
+        Constructors.load();
+        Power.load();
+        Crafting.load();
+        ItemDistribution.load();
+        LiquidDistribution.load();
+        Turrets.load();
 
         // Инициализация планет | Initialize planets
         gertat = new Gertat();
@@ -33,9 +55,9 @@ public class Delivarica extends Mod {
 
         // Палитра поверхностных блоков для астероидов | Surface block palette for asteroids
         Block[] tints = {
-            DelivaricaBlocks.redSand,
+            Environment.redSand,
             Blocks.sand,
-            DelivaricaBlocks.sandrock
+            Environment.sandrock
         };
 
         // Генерация пояса из 20 астероидов вокруг Delivia | Generate a belt of 20 asteroids around Delivia
@@ -46,7 +68,7 @@ public class Delivarica extends Mod {
             Planet asteroid = DeliviaTor.createAsteroid(
                 "delivia-asteroid-" + i,      // Уникальный ID | Unique ID
                 delivia,                      // Родительская планета | Parent planet
-                DelivaricaBlocks.obsidian,    // Базовый блок | Base block
+                Environment.obsidian,    // Базовый блок | Base block
                 currentTint,                  // Блок поверхности | Surface tint block
                 1000 + i,                     // Сид генерации | Generation seed
                 0.4f,                         // Порог шума | Noise threshold

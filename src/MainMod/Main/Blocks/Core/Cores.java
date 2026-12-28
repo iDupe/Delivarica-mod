@@ -3,7 +3,6 @@ package MainMod.Main.Blocks.Core;
 import mindustry.content.*;
 import mindustry.type.*;
 import mindustry.world.blocks.storage.*;
-
 import MainMod.Main.DelivaricaUnits;
 
 
@@ -13,7 +12,7 @@ public class Cores {
     public static CoreBlock
         coreReset, coreOff;
 
-    // Сирена | Warning (опционально)
+    // // Сирена | Warning
     // public static WarningBlock warning;
 
     public static void load() {
@@ -43,7 +42,7 @@ public class Cores {
             drawTeamOverlay = true;
         }};
 
-        // Сирена | Warning
+        // // Сирена | Warning
         // warning = new WarningBlock("warning") {{
         //     requirements(Category.defense, ItemStack.with(DelivaricaItems.chromium, 30, DelivaricaItems.nickel, 15));
         //     health = 400;

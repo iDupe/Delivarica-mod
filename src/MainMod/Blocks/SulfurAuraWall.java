@@ -1,6 +1,7 @@
 package MainMod.Blocks;
 
-import MainMod.DelivaricaStatusEffects;
+
+import MainMod.Main.DelivaricaStatusEffects;
 import arc.util.Time;
 import mindustry.entities.Units;
 import mindustry.gen.Unit;

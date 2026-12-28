@@ -1,6 +1,5 @@
 package MainMod.Blocks;
 
-<<<<<<< HEAD
     import arc.*;
     import arc.graphics.g2d.*;
     import arc.math.*;
@@ -8,22 +7,12 @@ package MainMod.Blocks;
     import arc.util.*;
 
     import mindustry.*;
+    import mindustry.content.*;
     import mindustry.graphics.*;
+    import mindustry.type.*;
     import mindustry.world.*;
     import mindustry.world.blocks.production.*;
-=======
-import arc.Core;
-import arc.graphics.g2d.Draw;
-import arc.graphics.g2d.TextureRegion;
-import arc.math.Mathf;
-import arc.math.geom.Geometry;
-import arc.util.Time;
-import mindustry.Vars;
-import mindustry.content.Blocks;
-import mindustry.graphics.Layer;
-import mindustry.type.Item;
-import mindustry.world.Tile;
-import mindustry.world.blocks.production.GenericCrafter;
+
 
 public class LaserCrusher extends GenericCrafter {
 
@@ -39,7 +28,6 @@ public class LaserCrusher extends GenericCrafter {
 
     /** Небольшой нахлёст концов штанги (в мировых единицах), чтобы не было зазоров у блока и пилы. */
     public float endOverlap = 2f;
->>>>>>> 77fe84a17f91016823bf355acaca26a19622f42b
 
     public TextureRegion lengthRegion;
     public TextureRegion topRegionCustom;
@@ -89,10 +77,8 @@ public class LaserCrusher extends GenericCrafter {
 
         /** Координата тайла вдоль оси, перпендикулярной направлению поворота. */
         protected int laneCoord(int index) {
-            int dx = Geometry.d4x(rotation);
             int dy = Geometry.d4y(rotation);
             int perpX = -dy;
-            int perpY = dx;
             int count = laneTargets.length;
 
             int baseCoord = (perpX != 0) ? tileX() : tileY();

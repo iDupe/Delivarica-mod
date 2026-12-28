@@ -4,9 +4,21 @@ package MainMod.Main;
 
     import mindustry.game.Objectives.*;
     import mindustry.type.*;
+    
     import static mindustry.content.TechTree.*;
-import static MainMod.Main.DelivaricaBlocks.*;
-import static MainMod.Main.DelivaricaItems.*;
+
+import MainMod.Main.Blocks.CustomBlocks.XNodeBlock;
+
+import static MainMod.Main.Blocks.Walls.*;
+    import static MainMod.Main.Blocks.Turrets.*;
+    import static MainMod.Main.Blocks.Core.Cores.*;
+    import static MainMod.Main.Blocks.Production.Drills.*;
+    import static MainMod.Main.Blocks.Production.Crafting.*;
+    import static MainMod.Main.Blocks.Power.Power.*;
+    import static MainMod.Main.Blocks.Distribution.ItemDistribution.*;
+    import static MainMod.Main.Blocks.Units.Constructors.*;
+    import static MainMod.Main.Blocks.Units.PayloadConveyors.*;
+    import static MainMod.Main.DelivaricaItems.*;
     import static MainMod.Main.DelivaricaUnits.*;
     import static MainMod.Planet.Delivia.*;
 
@@ -44,7 +56,7 @@ public class DelivaricaTechTree {
 
             // 4. Энергетика (турбина -> узел) | Power (turbine -> node)
             node(mawTurbine, () -> {
-                node(xNode);
+                node(XNodeBlock.xNode);
             });
 
             // 5. Оборона: отдельно стены, отдельно турели | Defense: walls and turrets separated

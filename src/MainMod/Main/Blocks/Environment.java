@@ -225,10 +225,12 @@ public class Environment {
         avriteWall = new StaticWall("avrite-wall") {{
             variants = 2;
             mapColor = Color.valueOf("8f947c");
+            itemDrop = DelivaricaItems.avritite;
         }};
         avriteWallLarge = new StaticWall("avrite-wall-large") {{
             variants = 1;
             mapColor = Color.valueOf("8f947c");
+            itemDrop = DelivaricaItems.avritite;
         }};
         avriteBoulder = new Prop("avrite-boulder") {{
             variants = 2;

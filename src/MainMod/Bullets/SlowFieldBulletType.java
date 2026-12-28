@@ -1,12 +1,11 @@
 package MainMod.Bullets;
 
-import MainMod.DelivaricaStatusEffects;
+import MainMod.Main.DelivaricaStatusEffects;
 import arc.graphics.Color;
 import arc.graphics.g2d.Draw;
 import arc.graphics.g2d.Fill;
 import arc.graphics.g2d.Lines;
 import arc.math.Mathf;
-import mindustry.content.Fx;
 import mindustry.entities.Effect;
 import mindustry.entities.Units;
 import mindustry.entities.bullet.BasicBulletType;

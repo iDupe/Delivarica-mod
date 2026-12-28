@@ -1,6 +1,6 @@
 package MainMod.Planet;
 
-import MainMod.Main.DelivaricaBlocks;
+import MainMod.Main.Blocks.Environment;
 import arc.graphics.Color;
 import arc.math.Mathf;
 import arc.math.geom.Vec3;
@@ -21,8 +21,8 @@ public class DeliviaGenerator extends PlanetGenerator {
 
     // Таблица биомов по широте и высоте | Biome lookup table by latitude and height
     Block[][] arr = {
-        {DelivaricaBlocks.sandrock, Blocks.stone, Blocks.basalt, DelivaricaBlocks.obsidian},
-        {DelivaricaBlocks.redSand, DelivaricaBlocks.redSand, DelivaricaBlocks.sandrock, DelivaricaBlocks.sandrock},
+        {Environment.sandrock, Blocks.stone, Blocks.basalt, Environment.obsidian},
+        {Environment.redSand, Environment.redSand, Environment.sandrock, Environment.sandrock},
         {Blocks.ice, Blocks.snow, Blocks.iceSnow, Blocks.snow}
     };
 
@@ -74,12 +74,12 @@ public class DeliviaGenerator extends PlanetGenerator {
             float poleTentacleFade = Mathf.clamp((latitude - 0.55f) / 0.2f);
             float poleThreshold = 0.8f - (poleTentacleFade * 0.4f);
 
-            if (latitude > 0.5f && tentacleNoise > poleThreshold) return DelivaricaBlocks.rindit;
+            if (latitude > 0.5f && tentacleNoise > poleThreshold) return Environment.rindit;
 
             if (plainsNoise > 0.6f) return Blocks.slag;
             else if (plainsNoise < -0.45f) return Blocks.darksand;
 
-            return DelivaricaBlocks.redSand;
+            return Environment.redSand;
         }
 
         int col = Mathf.clamp((int)(height * arr[0].length), 0, arr[0].length - 1);
@@ -93,8 +93,8 @@ public class DeliviaGenerator extends PlanetGenerator {
             out.set(block.mapColor).a(1f - block.albedo);
 
             // Затемнение экваториального песчаника и вариативность песка | Darken equatorial sandrock and vary red sand
-            if (block == DelivaricaBlocks.sandrock && Math.abs(position.y) < 0.32f) out.mul(0.85f);
-            if (block == DelivaricaBlocks.redSand) {
+            if (block == Environment.sandrock && Math.abs(position.y) < 0.32f) out.mul(0.85f);
+            if (block == Environment.redSand) {
                 float patchNoise = Simplex.noise3d(seed + 7, 3, 0.5f, 2f, position.x, position.y, position.z);
                 out.mul(0.8f + (patchNoise + 1f) * 0.2f);
             }
@@ -119,10 +119,10 @@ public class DeliviaGenerator extends PlanetGenerator {
                 if (latitude > 0.7f) {
                     tiles.getn(x, y).setFloor(Blocks.ice.asFloor());
                 } else if (latitude < 0.3f) {
-                    if (noise > 0.57f) tiles.getn(x, y).setFloor(DelivaricaBlocks.obsidian);
+                    if (noise > 0.57f) tiles.getn(x, y).setFloor(Environment.obsidian);
                     else if (noise > 0.45f) tiles.getn(x, y).setFloor(Blocks.stone.asFloor());
                     else if (noise > 0.3f) tiles.getn(x, y).setFloor(Blocks.basalt.asFloor());
-                    else tiles.getn(x, y).setFloor(DelivaricaBlocks.sandrock);
+                    else tiles.getn(x, y).setFloor(Environment.sandrock);
                 } else {
                     float tentacleNoise = Simplex.noise2d(seed + 20, 3, 0.5f, 5f, x, y * 0.15f);
                     float eqTentacleFade = Mathf.clamp((0.45f - latitude) / 0.2f);
@@ -131,10 +131,10 @@ public class DeliviaGenerator extends PlanetGenerator {
                     float poleThreshold = 0.5f - (poleTentacleFade * 0.4f);
 
                     if (tentacleNoise > eqThreshold) tiles.getn(x, y).setFloor(Blocks.sand.asFloor());
-                    else if (latitude > 0.5f && tentacleNoise > poleThreshold) tiles.getn(x, y).setFloor(DelivaricaBlocks.rindit);
+                    else if (latitude > 0.5f && tentacleNoise > poleThreshold) tiles.getn(x, y).setFloor(Environment.rindit);
                     else if (noise > 0.6f) tiles.getn(x, y).setFloor(Blocks.slag.asFloor());
                     else if (noise < -0.45f) tiles.getn(x, y).setFloor(Blocks.darksand.asFloor());
-                    else tiles.getn(x, y).setFloor(DelivaricaBlocks.redSand);
+                    else tiles.getn(x, y).setFloor(Environment.redSand);
                 }
             }
         }
